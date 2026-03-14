@@ -1,0 +1,20 @@
+name: IssueCraft
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  enhance-issue:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+
+    steps:
+      - uses: nameless-traveler/issuecraft@v1
+        with:
+          ai-provider: gemini
+          gemini-retry-attempts: 5
+          gemini-retry-delay-ms: 5000
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
