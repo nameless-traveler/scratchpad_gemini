@@ -11,7 +11,7 @@ jobs:
       issues: write
 
     steps:
-      - uses: nameless-traveler/issuecraft@v1
+      - uses: nameless-traveler/issuecraft@v2
         with:
           ai-provider: gemini
           gemini-retry-attempts: 5
